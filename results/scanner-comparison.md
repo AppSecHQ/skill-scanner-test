@@ -1,22 +1,22 @@
 # Scanner comparison: Cisco skill-scanner vs NVIDIA SkillSpector (static)
 
-Skills compared: 1324. Both scanners ran without an LLM.
+Skills compared: 1326. Both scanners ran without an LLM.
 
 ### Loose tier: Cisco any finding vs SkillSpector CAUTION or DO_NOT_INSTALL
 
 | | SkillSpector flagged | SkillSpector not flagged |
 |---|---|---|
 | Cisco flagged | 189 | 22 |
-| Cisco not flagged | 817 | 296 |
+| Cisco not flagged | 817 | 298 |
 
-Agreement 36.6%, Cohen's kappa 0.06
+Agreement 36.7%, Cohen's kappa 0.06
 
 ### Strict tier: Cisco HIGH/CRITICAL vs SkillSpector DO_NOT_INSTALL
 
 | | SkillSpector flagged | SkillSpector not flagged |
 |---|---|---|
 | Cisco flagged | 82 | 129 |
-| Cisco not flagged | 135 | 978 |
+| Cisco not flagged | 135 | 980 |
 
 Agreement 80.1%, Cohen's kappa 0.26
 
@@ -43,6 +43,7 @@ Agreement 80.1%, Cohen's kappa 0.26
 | cloudflare | 6 | 0 | 0 | 6 | 0 |
 | zxkane | 5 | 0 | 0 | 4 | 1 |
 | kepano | 3 | 0 | 0 | 3 | 0 |
+| hermes-labs-ai | 2 | 0 | 0 | 0 | 2 |
 | uizze.sh | 2 | 0 | 0 | 2 | 0 |
 | stripe | 2 | 1 | 0 | 0 | 1 |
 | designed-by-ai | 1 | 0 | 0 | 1 | 0 |
@@ -76,7 +77,7 @@ Agreement 80.1%, Cohen's kappa 0.26
 
 | Category | Skills |
 |---|---|
-| MCP Rug Pull | 389 |
+| MCP Rug Pull | 391 |
 | MCP Least Privilege | 230 |
 | Data Exfiltration | 209 |
 | Privilege Escalation | 209 |
