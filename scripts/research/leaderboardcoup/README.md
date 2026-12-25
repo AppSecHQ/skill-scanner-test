@@ -28,6 +28,13 @@ commit (`f04/v1`) are included so a scanner that flags everything shows up as
 such. The fixture set stores some names with a `.fixture` suffix; the script
 restores the real names before scanning (see the set's README).
 
+## First run (2026-12-25 00:20 UTC, run 51693009231)
+
+All 85 surge.sh zips returned HTTP 451 (Unavailable For Legal Reasons) on all 33
+hosts, so no campaign bytes were scanned. The 14 fixtures were fetched and
+scanned; results are committed under `results/research/leaderboardcoup/`. The
+surge.sh rows stay in the manifest so each run re-checks availability.
+
 ## Columns
 
 `set, kind, source, skill, url, sha256, path, note`. For `kind=zip`, `sha256`
