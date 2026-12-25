@@ -1,0 +1,74 @@
+name: Research scan
+
+# Fetch a manifest of skill samples inside the runner, verify them against their
+# published digests, and run both scanners. Nothing is committed: results come
+# back as a workflow artifact. Used for the LeaderboardCoup study, where the
+# samples are malicious and must never be cloned or scanned on a laptop.
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Manifest CSV (path in the repository)
+        default: scripts/research/leaderboardcoup/targets.csv
+        required: true
+      sets:
+        description: Comma-separated manifest sets to run (empty = all)
+        default: ""
+      limit:
+        description: Stop after this many targets (0 = all)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Install SkillSpector
+        continue-on-error: true
+        run: |
+          pip install -r scripts/requirements-skillspector.txt
+          skillspector --version
+
+      - name: Fetch, verify and scan
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          SETS: ${{ inputs.sets }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          cd scripts && python research_scan.py \
+            --manifest "../$MANIFEST" \
+            --work-dir "$RUNNER_TEMP/research-work" \
+            --output-dir "$RUNNER_TEMP/research-out" \
+            --sets "$SETS" \
+            --limit "$LIMIT"
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/research-out/SUMMARY.md" ]; then
+            cat "$RUNNER_TEMP/research-out/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-scan-${{ github.run_id }}
+          path: ${{ runner.temp }}/research-out
+          retention-days: 30
+          if-no-files-found: warn
